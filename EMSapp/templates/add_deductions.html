@@ -1,0 +1,68 @@
+
+{%extends './index3.html'%}
+{%load crispy_forms_tags%}
+{%block content%}
+
+
+     <h1> Deductions</h1>
+
+<!-- Button to trigger modal -->
+<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addDeductionsModal">
+    Add Deductions
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="addDeductionsModal" tabindex="-1" role="dialog" aria-labelledby="addDeductionsModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addDeductionsModalLabel">Add Deductions</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form method = 'POST'>
+                    {%csrf_token%}
+                    {{form|crispy}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <input type = 'submit' class="btn btn-primary" value="Submit">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Deduction Type</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for deduction in deductions %}
+            <tr>
+                <th scope="row">{{deduction.id}}</th>
+                <td>{{deduction.deduction_type}}</td>
+                <td>{{deduction.deduction_amount}}</td>
+                <td>
+                    <a href="{% url 'edit_deductions' deduction.id %}" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="{% url 'delete_deductions' deduction.id %}"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Are you sure you want to delete this deduction?');">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{%endblock content%}

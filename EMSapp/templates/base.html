@@ -1,0 +1,65 @@
+<html>
+  {% load static %}
+  
+
+  <head>
+      <title>Employee Management System</title>
+      <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+  </head> 
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+
+  <body>
+     <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <a class="navbar-brand" href="{% url 'index_page' %}">EMS</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+           <ul class="navbar-nav">
+                {% if user.is_authenticated %}
+             <li class="nav-item">
+               <a class="nav-link" href="{% url 'add_employee_page' %}">Employees</a>
+             </li>
+             <li class="nav-item">
+               <a class="nav-link" href="{% url 'add_department_page' %}">Departments</a>
+             </li>
+             <li class="nav-item">
+               <a class="nav-link" href="{% url 'add_position_page' %}">Positions</a>
+             </li>
+             <li class="nav-item">
+               <a class="nav-link" href="{% url 'add_salaryscale_page' %}">Salary Scales</a>
+             </li>
+             <li class="nav-item">
+               <a class="nav-link" href="{% url 'add_allowances_page' %}">Allowances</a>
+             </li>
+             <li class="nav-item">
+               <a class="nav-link" href="{% url 'add_deductions_page' %}">Deductions</a>
+             </li>
+             <li class="nav-item">
+               <a class="nav-link" href="{% url 'add_taxes_page' %}">Taxes</a>
+             </li>
+             <li class="nav-item">
+               <a class="nav-link" href="{% url 'add_payroll_page' %}">Payrolls</a>
+             </li>
+             <li class="nav-item">
+               <a class="nav-link" href="{% url 'add_payslip_page' %}">Payslips</a>
+             </li>
+             <li class="nav-item">
+               <a class="nav-link" href="{% url 'employee_list_page' %}">Employee List</a>
+              </li>
+              <li class = "nav-item">
+               <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+              </li>
+              {% else %}
+             <li class="nav-item">  
+               <a class="nav-link" href="{% url 'signup_page' %}">Sign Up</a>
+              </li>
+              <li class = "nav-item">
+                <a class="nav-link" href="{% url 'login' %}">Login</a>
+              </li>
+              {% endif %}
+     </div>
+     <div class="container">
+          {% block content %}
+
+          {% endblock content %}
+      </div>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+{%extends './index3.html'%}
+{%load crispy_forms_tags%}
+
+{%block content%}
+
+
+     <h1> Allowances</h1>
+<div class="container">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+<!-- Button to trigger modal -->
+<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addAllowancesModal">
+    Add Allowances
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="addAllowancesModal" tabindex="-1" role="dialog" aria-labelledby="addAllowancesModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addAllowancesModalLabel">Add Allowances</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form method = 'POST'>
+                    {%csrf_token%}
+                    {{ form|crispy }}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <input type = 'submit' class="btn btn-primary" value="Submit">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Allowance Type</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for allowance in allowances %}
+            <tr>
+                <th scope="row">{{allowance.id}}</th>
+                <td>{{allowance.allowance_type}}</td>
+                <td>{{allowance.allowance_amount}}</td>
+                <td>
+                    <a href="{% url 'edit_allowances' allowance.id %}" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="{% url 'delete_allowances' allowance.id %}"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Are you sure you want to delete this allowance?');">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+          
+     {% endblock content %}

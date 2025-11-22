@@ -1,0 +1,75 @@
+{%extends './index3.html'%}
+{%load crispy_forms_tags%}
+
+{%block content%}
+
+     <h1> Salary Scales</h1>
+     <div class="container">
+    {% if message %}
+        <div class="alert alert-success">
+            {{ message }}
+        </div>
+    {% endif %}
+
+    {% if messages %}
+        {% for msg in messages %}
+            <div class="alert alert-success">{{ msg }}</div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+<!-- Button to trigger modal -->
+<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addSalaryscaleModal">
+    Add Salary Scale
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="addSalaryscaleModal" tabindex="-1" role="dialog" aria-labelledby="addSalaryscaleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addSalaryscaleModalLabel">Add Salary Scale</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form method = 'POST'>
+                    {%csrf_token%}
+                    {{form|crispy}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <input type = 'submit' class="btn btn-primary" value="Submit">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+        <th scope="col">id</th>
+        <th scope="col">scale level</th>
+        <th scope="col">Amount</th>
+        <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for salaryscale in salaryscales %}
+        <tr>
+            <th scope="row">{{salaryscale.id}}</th>
+            <td>{{salaryscale.salary_scale_level}}</td>
+            <td>{{salaryscale.amount}}</td>
+            <td>
+                <a href = "{% url 'edit_salaryscale' salaryscale.id %}" >Edit</a>
+                <a href = "{% url 'delete_salaryscale' salaryscale.id %}"
+                onclick="return confirm('Are you sure you want to delete this salary scale?');"
+                >Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock content %}

@@ -1,0 +1,20 @@
+
+{%extends './index3.html'%}
+{%load crispy_forms_tags%}
+
+{%block content%}
+
+     <h1>Calculate Employee Salary</h1>
+
+          <form method = "POST" >
+                {% csrf_token %}
+                {{form|crispy}}
+                    <input type ="submit" class = "btn btn-primary" value="Calculate Salary">
+
+          </form>
+
+          {% if salary %}
+          <p>Calculated Salary for {{ employee }}: {{ salary }}</p>
+          {% endif %}
+
+           {%endblock content%}

@@ -1,0 +1,81 @@
+{%extends './index3.html'%}
+{%load crispy_forms_tags%}
+
+{%block content%}
+
+
+     <h1> Payslips</h1>
+     <div class="container">
+    {% if messages %}
+        {% for msg in messages %}
+            <div class="alert alert-success">{{ msg }}</div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+<!-- Button to trigger modal -->
+<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addPayslipModal">
+    Add Payslip
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="addPayslipModal" tabindex="-1" role="dialog" aria-labelledby="addPayslipModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addPayslipModalLabel">Add Payslip</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form method = 'POST'>
+                    {%csrf_token%}
+                    {{form|crispy}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <input type = 'submit' class="btn btn-primary" value="Submit">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Employee</th>
+                <th scope="col">Payroll</th>
+                <th scope="col">Basic Salary</th>
+                <th scope="col">Net Salary</th>
+                <th scope="col">Payment Date</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for payslip in payslip %}
+            <tr>
+                <th scope="row">{{payslip.id}}</th>
+                <td>{{payslip.employee}}</td>
+                <td>{{payslip.payroll}}</td>
+                <td>{{payslip.basic_salary}}</td>
+                <td>{{payslip.net_salary}}</td>
+                <td>{{payslip.payment_date}}</td>
+                <td>
+                    <a href="{% url 'edit_payslip' payslip.id %}" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="{% url 'delete_payslip' payslip.id %}"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Are you sure you want to delete this payslip?');">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock content %}
