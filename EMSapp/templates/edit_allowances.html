@@ -10,8 +10,8 @@
           <form method = "POST" >
                 {% csrf_token %}
                 {{allowances_form|crispy}}
-                <input type ="submit" class = "btn btn-primary">
-                <input type ="button" class = "btn btn-danger">
+                <input type ="submit" class = "btn btn-primary" value="Update">
+                <input type ="button" class = "btn btn-danger" value="Cancel" onclick="window.location.href='{% url 'add_allowances_page' %}'">
 
                  {% if message %}
                  {{ message }}

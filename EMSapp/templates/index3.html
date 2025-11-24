@@ -57,17 +57,21 @@
                 <ul class="nav side-menu">
                   <li><a><i class="fa fa-home"></i> Home <span class="fa fa-chevron-down"></span></a>
                     <ul class="nav child_menu">
-                      <li><a href="{% url 'add_employee_page' %}">Employees</a></li>
-                      <li><a href="{% url 'add_department_page' %}">Department</a></li>
-                      <li><a href="{% url 'add_position_page' %}">Positions</a></li>
-                      <li><a href="{% url 'add_salaryscale_page' %}">Salary Scale</a></li>
-                      <li><a href="{% url 'add_allowances_page' %}">Allowances</a></li>
-                      <li><a href="{% url 'add_deductions_page' %}">Deductions</a></li>
-                      <li><a href="{% url 'add_taxes_page' %}">Taxes</a></li>
-                      <li><a href="{% url 'add_payroll_page' %}">Payrolls</a></li>
-                       <li><a href="{% url 'add_payslip_page' %}">Payslips</a></li>
-                         <li><a href="{% url 'employee_list_page' %}">Employee List</a></li>
-                         <li><a href="{% url 'calculate_salary' %}">Calculate Salary</a></li>
+                      {% if user.is_superuser %}
+                      <li><a href="{% url 'add_user_page' %}"><i class="fa fa-user-plus"></i> Users</a></li>
+                      {% endif %}
+                      <li><a href="{% url 'add_employee_page' %}"><i class="fa fa-users"></i> Employees</a></li>
+                      <li><a href="{% url 'add_department_page' %}"><i class="fa fa-building"></i> Department</a></li>
+                      <li><a href="{% url 'add_position_page' %}"><i class="fa fa-briefcase"></i> Positions</a></li>
+                      <li><a href="{% url 'add_salaryscale_page' %}"><i class="fa fa-money"></i> Salary Scale</a></li>
+                      <li><a href="{% url 'add_allowances_page' %}"><i class="fa fa-plus"></i> Allowances</a></li>
+                      <li><a href="{% url 'add_deductions_page' %}"><i class="fa fa-minus"></i> Deductions</a></li>
+                      <li><a href="{% url 'add_taxes_page' %}"><i class="fa fa-percent"></i> Taxes</a></li>
+                      <li><a href="{% url 'add_payroll_page' %}"><i class="fa fa-calendar"></i> Payrolls</a></li>
+                       <li><a href="{% url 'add_payslip_page' %}"><i class="fa fa-file-text"></i> Payslips</a></li>
+                        <li><a href="{% url 'employee_list_page' %}"><i class="fa fa-list"></i> Employee List</a></li>
+                        <li><a href="{% url 'generate_payslip' %}"><i class="fa fa-cog"></i> Generate Payslip</a></li>
+                        <li><a href="{% url 'generate_payroll' %}"><i class="fa fa-calculator"></i> Generate Payroll</a></li>
                     </ul>
                   </li>
                   <li><a><i class="fa fa-dashboard"></i> Dashboard <span class="fa fa-chevron-down"></span></a>
@@ -128,6 +132,130 @@
         <!-- page content -->
         <div class="right_col" role="main">
           {% block content %}
+          <!-- Dashboard Analytics -->
+          <div class="row">
+            <div class="col-md-12">
+              <div class="x_panel">
+                <div class="x_title">
+                  <h2>Employee Management Dashboard</h2>
+                  <div class="clearfix"></div>
+                </div>
+                <div class="x_content">
+                  <div class="row">
+                    <div class="col-md-3 col-sm-6">
+                      <div class="card text-white bg-primary mb-3">
+                        <div class="card-body">
+                          <h5 class="card-title"><i class="fa fa-users"></i> Total Employees</h5>
+                          <h2>{{ total_employees }}</h2>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                      <div class="card text-white bg-success mb-3">
+                        <div class="card-body">
+                          <h5 class="card-title"><i class="fa fa-user-check"></i> Active Employees</h5>
+                          <h2>{{ active_employees }}</h2>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                      <div class="card text-white bg-info mb-3">
+                        <div class="card-body">
+                          <h5 class="card-title"><i class="fa fa-building"></i> Departments</h5>
+                          <h2>{{ total_departments }}</h2>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                      <div class="card text-white bg-warning mb-3">
+                        <div class="card-body">
+                          <h5 class="card-title"><i class="fa fa-file-text"></i> Total Payslips</h5>
+                          <h2>{{ total_payslips }}</h2>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row mt-3">
+                    <div class="col-md-4">
+                      <div class="card border-primary mb-3">
+                        <div class="card-body text-center">
+                          <h6 class="card-title"><i class="fa fa-male"></i> Male Employees</h6>
+                          <h3 class="text-primary">{{ male_count }}</h3>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="card border-danger mb-3">
+                        <div class="card-body text-center">
+                          <h6 class="card-title"><i class="fa fa-female"></i> Female Employees</h6>
+                          <h3 class="text-danger">{{ female_count }}</h3>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="card border-secondary mb-3">
+                        <div class="card-body text-center">
+                          <h6 class="card-title"><i class="fa fa-user"></i> Other Gender</h6>
+                          <h3 class="text-secondary">{{ other_count }}</h3>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row mt-4">
+                    <div class="col-md-6">
+                      <div class="x_panel">
+                        <div class="x_title">
+                          <h2>Monthly Summary</h2>
+                          <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                          <div class="row">
+                            <div class="col-md-6">
+                              <div class="card border-primary mb-3">
+                                <div class="card-body text-center">
+                                  <h6 class="card-title">Payslips This Month</h6>
+                                  <h3 class="text-primary">{{ current_month_payslips }}</h3>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+                              <div class="card border-success mb-3">
+                                <div class="card-body text-center">
+                                  <h6 class="card-title">Total Expenditure</h6>
+                                  <h3 class="text-success">{{ total_expenditure|floatformat:2 }}</h3>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <div class="x_panel">
+                        <div class="x_title">
+                          <h2>Recent Payslips</h2>
+                          <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                          <ul class="list-group">
+                            {% for payslip in recent_payslips %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                              {{ payslip.employee }} - {{ payslip.payroll }}
+                              <span class="badge badge-primary badge-pill">{{ payslip.net_salary|floatformat:2 }}</span>
+                            </li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
           {% endblock content %}
         </div>
         <!-- /page content -->

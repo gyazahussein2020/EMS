@@ -78,4 +78,29 @@
     </table>
 </div>
 
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const employeeSelect = document.querySelector('select[name="employee"]');
+    const basicSalaryInput = document.querySelector('input[name="basic_salary"]');
+
+    if (employeeSelect && basicSalaryInput) {
+        employeeSelect.addEventListener('change', function() {
+            const employeeId = this.value;
+            if (employeeId) {
+                fetch(`/get_employee_basic_salary/?employee_id=${employeeId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.basic_salary !== undefined) {
+                            basicSalaryInput.value = data.basic_salary;
+                        }
+                    })
+                    .catch(error => console.error('Error:', error));
+            } else {
+                basicSalaryInput.value = '';
+            }
+        });
+    }
+});
+</script>
+
 {% endblock content %}

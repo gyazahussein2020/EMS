@@ -1,0 +1,185 @@
+{% extends './index3.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+<h1>Generate Payroll</h1>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+{% if payroll %}
+    <!-- Payroll Summary -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>Payroll Summary - {{ payroll.payroll_month }} {{ payroll.payroll_year }}</h2>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h5>Total Employees</h5>
+                                    <h3>{{ summary.total_employees }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h5>Total Basic Salary</h5>
+                                    <h3>{{ summary.total_basic|floatformat:2 }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h5>Total Allowances</h5>
+                                    <h3>{{ summary.total_allowances|floatformat:2 }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h5>Total Net Salary</h5>
+                                    <h3>{{ summary.total_net|floatformat:2 }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generated Payslips -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>Generated Payslips</h2>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Basic Salary</th>
+                                <th>Total Allowance</th>
+                                <th>Gross Pay</th>
+                                <th>Total Taxes</th>
+                                <th>Total Deduction</th>
+                                <th>Net Pay</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in payslip_data %}
+                            <tr>
+                                <td>{{ item.payslip.employee }}</td>
+                                <td>{{ item.payslip.basic_salary|floatformat:2 }}</td>
+                                <td>{{ item.total_allowance|floatformat:2 }}</td>
+                                <td>{{ item.gross_pay|floatformat:2 }}</td>
+                                <td>{{ item.total_tax|floatformat:2 }}</td>
+                                <td>{{ item.total_deduction|floatformat:2 }}</td>
+                                <td>{{ item.net_pay|floatformat:2 }}</td>
+                                <td>
+                                    <a href="{% url 'print_individual_payslip' item.payslip.id %}" class="btn btn-sm btn-primary">Print</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <a href="{% url 'generate_payroll' %}" class="btn btn-secondary ml-2"><i class="fa fa-arrow-left"></i> Back to Generate Payroll</a>
+            <a href="{% url 'delete_payroll' payroll.id %}" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this entire payroll?')">Delete Payroll</a>
+        </div>
+    </div>
+
+{% else %}
+    <!-- Generate Payroll Form -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>Select Payroll Period</h2>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="payroll_month">Month</label>
+                            <select name="payroll_month" class="form-control" required>
+                                {% for month in months %}
+                                <option value="{{ month }}">{{ month }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="payroll_year">Year</label>
+                            <input type="number" name="payroll_year" class="form-control" value="{{ current_year }}" required>
+                        </div>
+                        <button type="submit" class="btn btn-success">Generate Payroll</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payroll List -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>Existing Payrolls</h2>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Month</th>
+                                <th>Year</th>
+                                <th>Date Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for payroll in payrolls %}
+                            <tr>
+                                <td>{{ payroll.id }}</td>
+                                <td>{{ payroll.payroll_month }}</td>
+                                <td>{{ payroll.payroll_year }}</td>
+                                <td>{{ payroll.payroll_date }}</td>
+                                <td>
+                                    <a href="{% url 'view_payroll' payroll.id %}" class="btn btn-sm btn-info">View</a>
+                                    <a href="{% url 'delete_payroll' payroll.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this payroll?')">Delete</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payslips Report</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <style>
+        @media print {
+            .no-print { display: none; }
+            body { font-size: 12px; }
+        }
+        body { font-family: Arial, sans-serif; }
+        .header { text-align: center; margin-bottom: 20px; }
+        .table { width: 100%; border-collapse: collapse; }
+        .table th, .table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        .table th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Employee Management System</h1>
+            <h2>Payslips Report</h2>
+            <p>Generated on: {% now "F j, Y" %}</p>
+        </div>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Employee</th>
+                    <th>Payroll</th>
+                    <th>Basic Salary</th>
+                    <th>Total Allowance</th>
+                    <th>Gross Pay</th>
+                    <th>Total Tax</th>
+                    <th>Total Deduction</th>
+                    <th>Net Salary</th>
+                    <th>Payment Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in payslips_data %}
+                <tr>
+                    <td>{{ item.payslip.id }}</td>
+                    <td>{{ item.payslip.employee.first_name }} {{ item.payslip.employee.last_name }}</td>
+                    <td>{{ item.payslip.payroll.payroll_month }} {{ item.payslip.payroll.payroll_year }}</td>
+                    <td>{{ item.payslip.basic_salary }}</td>
+                    <td>{{ item.total_allowance }}</td>
+                    <td>{{ item.gross_pay }}</td>
+                    <td>{{ item.total_tax }}</td>
+                    <td>{{ item.total_deduction }}</td>
+                    <td>{{ item.calculated_net }}</td>
+                    <td>{{ item.payslip.payment_date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="no-print text-center mt-4">
+            <button onclick="window.print()" class="btn btn-primary">Print</button>
+            <button onclick="window.close()" class="btn btn-secondary">Close</button>
+        </div>
+    </div>
+</body>
+</html>

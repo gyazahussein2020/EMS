@@ -1,0 +1,93 @@
+{% extends './index3.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+<h1>Generate Payslip</h1>
+
+<div class="container">
+    {% if messages %}
+        {% for msg in messages %}
+            <div class="alert alert-success">{{ msg }}</div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+    <div class="form-group">
+        <label for="employee">Employee</label>
+        <select class="form-control" id="employee" name="employee" required>
+            <option value="">Select Employee</option>
+            {% for emp in employees %}
+            <option value="{{ emp.id }}">{{ emp.first_name }} {{ emp.last_name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="payroll">Payroll</label>
+        <select class="form-control" id="payroll" name="payroll" required>
+            <option value="">Select Payroll</option>
+            {% for pay in payrolls %}
+            <option value="{{ pay.id }}">{{ pay.payroll_month }} {{ pay.payroll_year }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Generate Payslip</button>
+    <a href="{% url 'employee_list_page' %}" class="btn btn-secondary ml-2"><i class="fa fa-arrow-left"></i> Back</a>
+</form>
+
+<hr>
+
+<h2>Generated Payslips</h2>
+<div class="d-flex justify-content-between mb-3">
+    <button onclick="window.print()" class="btn btn-secondary">Print</button>
+    <button onclick="window.open('{% url 'print_payslips' %}', '_blank')" class="btn btn-info">Printable View</button>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped" id="payslipsTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Employee</th>
+                <th>Payroll</th>
+                <th>Basic Salary</th>
+                <th>Allowance</th>
+                <th>Gross Pay</th>
+                <th>Tax (%)</th>
+                <th>Deduction</th>
+                <th>Net Salary</th>
+                <th>Payment Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in payslip_data %}
+            <tr>
+                <td>{{ item.payslip.id }}</td>
+                <td>{{ item.payslip.employee.first_name }} {{ item.payslip.employee.last_name }}</td>
+                <td>{{ item.payslip.payroll.payroll_month }} {{ item.payslip.payroll.payroll_year }}</td>
+                <td>{{ item.payslip.basic_salary }}</td>
+                <td>{% for a in item.payslip.employee.allowances.all %}{{ a.allowance_type }}: {{ a.allowance_amount }}<br>{% endfor %}</td>
+                <td>{{ item.gross_pay }}</td>
+                <td>{% for t in item.payslip.employee.taxes.all %}{{ t.tax_type }}: {{ t.tax_rate }}%<br>{% endfor %}</td>
+                <td>{% for d in item.payslip.employee.deductions.all %}{{ d.deduction_type }}: {{ d.deduction_amount }}<br>{% endfor %}</td>
+                <td>{{ item.payslip.net_salary }}</td>
+                <td>{{ item.payslip.payment_date }}</td>
+                <td>
+                    <a href="{% url 'print_individual_payslip' item.payslip.id %}" class="btn btn-sm btn-info" target="_blank">Print</a>
+                    <a href="{% url 'print_individual_payslip' item.payslip.id %}?download=1" class="btn btn-sm btn-success" target="_blank">Download PDF</a>
+                    <a href="{% url 'delete_payslip' item.payslip.id %}"
+       class="btn btn-sm btn-danger"
+       onclick="return confirm('Are you sure you want to delete this payslip?');">
+       Delete
+    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock content %}

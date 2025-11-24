@@ -17,13 +17,14 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path,include,re_path    
 from EMSapp.views import *
+from django.contrib.auth.models import User
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('index/', index_view, name = 'index_page'),
     path('', login_view, name='login_page'),
-    path('sign_up/', signup_view, name='signup_page'),
+    path('add_user/', add_user_view, name='add_user_page'),
     path('accounts/', include('django.contrib.auth.urls')),
     path('employee_list',employee_list_view,name =  'employee_list_page'),
     path('add_department',add_department_view, name ='add_department_page'),
@@ -54,4 +55,13 @@ urlpatterns = [
     path('delete_salaryscale/<int:salaryscale_id>/',delete_salaryscale_view, name="delete_salaryscale"),
     path('delete_taxes/<int:taxes_id>/',delete_taxes_view, name="delete_taxes"),
     path('calculate_salary/', calculate_employee_salary, name='calculate_salary'),
+    path('generate_payslip/', generate_payslip_view, name='generate_payslip'),
+    path('generate_payroll/', generate_payroll_view, name='generate_payroll'),
+    path('print_payslips/', print_payslips_view, name='print_payslips'),
+    path('print_payslip/<int:payslip_id>/', print_individual_payslip_view, name='print_individual_payslip'),
+    path('get_employee_basic_salary/', get_employee_basic_salary, name='get_employee_basic_salary'),
+    path('delete_payroll/<int:payroll_id>/', delete_payroll_view, name='delete_payroll'),
+    path('view_payroll/<int:payroll_id>/', view_payroll_view, name='view_payroll'),
+    path('edit_user/<int:user_id>/', edit_user_view, name='edit_user'),
+    path('delete_user/<int:user_id>/', delete_user_view, name='delete_user'),
 ]
